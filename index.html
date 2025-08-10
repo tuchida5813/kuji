@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ランダムリダイレクト</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif; margin: 0; padding: 24px; }
+    .wrap { max-width: 640px; margin: 10vh auto; text-align: center; }
+    .spinner { width: 36px; height: 36px; border: 4px solid #ddd; border-top-color: #555; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 16px auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    small { color: #666; }
+    ul { text-align: left; display: inline-block; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>読み込み中…</h1>
+    <div class="spinner" aria-hidden="true"></div>
+    <p>まもなく商品ページへ移動します。</p>
+    <small>※ JavaScriptが無効な場合は下のリンクから選択してください。</small>
+    <noscript>
+      <ul>
+        <li><a href="https://www.lotte.co.jp/products/brand/chocopie/">ロッテ チョコパイ</a></li>
+        <li><a href="https://www.calbee.co.jp/jagabee/">カルビー じゃがビー</a></li>
+        <li><a href="https://www.pocky.jp/">江崎グリコ ポッキー</a></li>
+        <li><a href="https://www.befco.jp/products/seto/">ベフコ 瀬戸しお</a></li>
+        <li><a href="http://marukin-food.co.jp/products/">マルキン食品 製品一覧</a></li>
+      </ul>
+    </noscript>
+  </div>
+
+  <script>
+    (function () {
+      // 候補URL（等確率）
+      var urls = [
+        "https://www.lotte.co.jp/products/brand/chocopie/",
+        "https://www.calbee.co.jp/jagabee/",
+        "https://www.pocky.jp/",
+        "https://www.befco.jp/products/seto/",
+        "http://marukin-food.co.jp/products/"
+      ];
+
+      // 0 以上 urls.length 未満の整数をランダムに取得
+      var i = Math.floor(Math.random() * urls.length);
+      var target = urls[i];
+
+      // 履歴を汚さない（戻るボタンで戻りにくくしない）ため replace を使用
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
